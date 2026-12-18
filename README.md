@@ -5,6 +5,29 @@
 一把抓住顷刻拉出次元壁，这样我就能天天看到她了（笑）
 hhhhhhhhh。
 
+我不能直接在固件包里放角色素材，见谅，有需要的可以自行准备动画素材放入动画目录：
+
+## 自定义角色动画
+
+1. 用 USB 数据线连接小屏，在桌面端打开「使用引导 → 连接小屏 → 安装小屏固件 → 打开动画目录」。
+2. 把文件直接放进这个目录，不用建子文件夹。第一次可以只放 `工作1.mp4` 和 `工作2.mp4`，任务开始的前 5 秒播放第一个，之后循环播放第二个。
+3. 回到安装窗口，点击「备份并检查」。等备份校验通过，确认写入，期间请勿拔线。更换小屏动画时重复以上步骤，无需重新编译。
+
+| 文件名示例 | 播放时机 |
+| --- | --- |
+| `待机1.mp4` ～ `待机5.mp4`、`夜间待机.mp4` | 日常待机、夜间待机 |
+| `工作1.mp4`、`工作2.mp4`、`工作3.mp4` | 开始工作、满 5 秒、超过 10 分钟 |
+| `等待.mp4`、`失败.mp4` | 等待确认、任务失败 |
+| `完成1.mp4` ～ `完成3.mp4` | 任务完成时先播放第一个，再按任务时长播放第二个或第三个 |
+| `举杯1.mp4`、`举杯2.mp4`、`喝酒1.mp4`、`喝酒2.mp4` | 点击「和醺儿喝一杯」后举杯、喝酒 |
+| `音乐1.mp4` ～ `音乐3.mp4`、`音乐待机.mp4` | 播放音乐时每 30～180 秒随机换动作，暂停时显示音乐待机 |
+| `立绘.png` | 电脑端封面。只换封面时，重启桌面程序即可 |
+
+动作不用凑齐，缺少的会优先用同组动作替代。推荐 24 FPS 的 H.264 MP4，纯绿背景会自动去除，也支持透明 GIF 和 PNG。每段最多取 144 帧（24 FPS 下约 6 秒）。[查看完整命名规则](动画/放入动画说明.txt)
+
+## 效果预览
+
+以下两张截图展示自行添加角色素材后的效果，安装包和固件均不含图中的角色动画和立绘。
 
 把 Agent 的工作状态放到桌面小屏上。工作时看进度和计时，醺儿和你一起对抗工作。
 还能随时和醺儿一起喝一杯！
@@ -12,17 +35,17 @@ hhhhhhhhh。
 <img src="docs/toast.png" alt="和醺儿喝一杯" width="480">
 
 听音乐按屏幕切到律动页，音乐可视化和醺儿一起律动，我用了之前那个手势控制屏的操作逻辑，可以用手势控制播放器。
-动画在 ESP32 上本地播放。v1.1.1 支持 **USB 有线同步和 2.4 GHz Wi-Fi 无线同步**。装上电池、配好网，拔掉数据线也能同步 Agent 状态、时钟和音乐信息。
+动画在 ESP32 上本地播放。支持 **USB 有线同步和 2.4 GHz Wi-Fi 无线同步**。装上电池、配好网，拔掉数据线也能同步 Agent 状态、时钟和音乐信息。
 
 **适配硬件**　Waveshare ESP32-S3-Touch-LCD-3.5，16 MB Flash，480 × 320，24 FPS。电脑端使用 Windows 10/11 x64。
 
-**[下载 Windows x64 离线安装包 · v1.1.1](packages/XunerDesk-Setup-1.1.1-x64.exe)**　[校验值](packages/SHA256SUMS.txt) · [Agent 接入](AGENT-SYNC.md) · [构建说明](docs/BUILD.md) · [第三方组件与素材](THIRD_PARTY.md)
+**[下载 Windows x64 离线安装包 · v1.2.0](packages/XunerDesk-Setup-1.2.0-x64.exe)**　[校验值](packages/SHA256SUMS.txt) · [Agent 接入](AGENT-SYNC.md) · [构建说明](docs/BUILD.md) · [第三方组件与素材](THIRD_PARTY.md)
 
 ## 快速开始
 
-**想无线使用？** 请使用 v1.1.1 的桌面端和配套小屏固件。
+**想无线使用？** 请使用 v1.2.0 的桌面端和配套小屏固件。
 
-在 GitHub 上打开安装包链接后点击 **Download raw file**，也可以下载整个项目 ZIP，解压后运行 `packages` 下的 EXE。安装包内置桌面程序、运行环境、刷写工具、固件和动画。无需另装游戏、Python 或 ESP-IDF。工作状态和音乐律动都不需要 API Key。
+在 GitHub 上打开安装包链接后点击 **Download raw file**，也可以下载整个项目 ZIP，解压后运行 `packages` 下的 EXE。安装包内置桌面程序、运行环境、刷写工具和小屏固件，角色素材需自行准备。无需另装游戏、Python 或 ESP-IDF。工作状态和音乐律动都不需要 API Key。
 
 1. 运行安装包，打开「醺儿桌面屏」。用 USB 数据线连接小屏。
 2. **已经刷好醺儿固件**时，等到程序显示「已连接」即可。**同款新屏**请打开「使用引导 → 连接小屏 → 安装小屏固件」。确认型号和容量，等待完整备份校验通过，再确认写入。初始化会覆盖原有内容，期间请勿拔线。完成后点击「关闭并连接」。**如果已提示「固件已写入并校验」但仍然黑屏，保持 USB 连接，短按一次 [RESET（图中 9 号）](https://docs.waveshare.net/ESP32-S3-Touch-LCD-3.5/#资源简介)。**
@@ -93,8 +116,8 @@ py -3.11 -m venv .venv
 | [device.py](device.py) · [wireless.py](wireless.py) · [music_link.py](music_link.py) | USB 和 Wi-Fi 通信、媒体会话和频谱 |
 | [firmware/main](firmware/main) | 屏幕绘制、手势、动画与设备协议 |
 | [pack_screen.py](pack_screen.py) · [pack_music.py](pack_music.py) | 本地生成板载资源和音乐页素材 |
-| [assets/status-clips](assets/status-clips) · [立绘](assets/portrait.png) · [图标](assets/xuner.ico) | 18 段角色视频与桌面素材 |
-| [firmware/vendor](firmware/vendor) · [音乐资源](firmware/main/music.bin) · [预编译镜像](firmware/prebuilt) | 屏幕和电源适配、音乐动画、启动引导、分区表、应用与板载动画 |
+| [动画](动画/) · [命名说明](动画/放入动画说明.txt) | 自备角色动画和立绘的存放位置与命名规则 |
+| [firmware/vendor](firmware/vendor) · [音乐资源](firmware/main/music.bin) · [预编译镜像](firmware/prebuilt) | 屏幕和电源适配、音乐界面、启动引导、分区表、应用与默认资源包 |
 | [dsh-xuner](dsh-xuner) · [agent_panel.py](agent_panel.py) | DeepSeek Harness 插件和各客户端接入设置 |
 | [installer](installer) · [packages](packages) | 打包脚本、小屏固件向导与可直接运行的安装程序 |
 
