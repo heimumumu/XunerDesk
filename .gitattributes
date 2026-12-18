@@ -1,0 +1,15 @@
+* text=auto
+*.py text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
+*.cmd text eol=crlf
+*.iss text eol=crlf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.csv text eol=lf
+*.mp4 binary
+*.bin binary
+*.ico binary
+*.png binary
+*.gz binary
+*.exe binary

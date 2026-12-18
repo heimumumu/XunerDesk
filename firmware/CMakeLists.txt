@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+if(NOT DEFINED XUNER_BSP)
+    set(XUNER_BSP "${CMAKE_CURRENT_LIST_DIR}/vendor")
+endif()
+set(EXTRA_COMPONENT_DIRS "${XUNER_BSP}/esp_lcd_st7796" "${XUNER_BSP}/XPowersLib")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+idf_build_set_property(MINIMAL_BUILD ON)
+project(xuner_status_screen)
